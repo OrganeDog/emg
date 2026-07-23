@@ -1,0 +1,55 @@
+{
+  "data": {
+    "source_train": "data/source_train.npz",
+    "source_val": "data/source_val.npz",
+    "target_train": "data/target_train.npz",
+    "target_val": "data/target_val.npz",
+    "target_test": "data/target_test.npz",
+    "batch_size": 64,
+    "num_workers": 0
+  },
+  "model": {
+    "num_classes": 8,
+    "embed_dim": 96,
+    "feature_dim": 128,
+    "heads": 4,
+    "channel_layers": 2,
+    "temporal_layers": 3,
+    "patch_size": 16,
+    "patch_stride": 8,
+    "dropout": 0.15,
+    "cdan_dim": 512
+  },
+  "loss": {
+    "domain": 0.2,
+    "coral": 0.05,
+    "consistency": 1.0,
+    "prototype": 0.15,
+    "information_maximization": 0.05,
+    "target_supervised": 1.0,
+    "pseudo_threshold": 0.9,
+    "label_smoothing": 0.05
+  },
+  "train": {
+    "epochs": 80,
+    "steps_per_epoch": 0,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.001,
+    "warmup_epochs": 5,
+    "gradient_clip": 5.0,
+    "patience": 15,
+    "seed": 42,
+    "device": "auto",
+    "amp": true,
+    "selection_domain": "target",
+    "output_dir": "outputs/main"
+  },
+  "augment": {
+    "noise_std": 0.03,
+    "amplitude_range": [0.8, 1.2],
+    "channel_scale_std": 0.08,
+    "channel_drop_probability": 0.2,
+    "time_mask_ratio": 0.12,
+    "max_shift_ratio": 0.08
+  }
+}
